@@ -1,0 +1,62 @@
+server:
+  port: 8002
+  servlet:
+    # ContextPath must start with '/' and not end with '/'
+    context-path: /payment
+spring:
+  web:
+    resources:
+      add-mappings: false
+  profiles:
+    active: dev
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  application:
+    name: cloud-payment-service
+  config:
+    import: optional:consul:localhost:8500
+  cloud:
+#    # consul注册中心配置
+    consul:
+#      host: localhost
+#      port: 8500
+      discovery:
+        service-name: ${spring.application.name}
+        # 如果不开启心跳检测，consul中健康检查总是红色(All service checks failing)
+        heartbeat:
+          enabled: true
+      config:
+        enabled: true
+        #        defaultContext: application # 默认是application, 如果配置了xxx，则默认的配置文件名是xxx-{profile}.yml
+        profileSeparator: '-' # profile的分隔符默认是","，这里使用'-'
+        format: YAML
+        data-key: data  # 配置文件内容key
+        prefixes:
+          #          - 'config' # 配置文件前缀（配置文件的基本目录），默认为config
+          - 'cloud-payment-service'
+  # 官方示例
+  #config/application,dev/data
+  #config/application/data
+  # 项目真实目录-注意说明：配置文件前缀为prefixes=cloud-payment-service，defaultContext=application，data-key=data
+  # cloud-payment-service/application-dev/data
+  # cloud-payment-service/application-test/data
+  # cloud-payment-service/application-prod/data
+
+  # ========================druid-mysql8 driver===================
+# 数据源配置移到配置中心里，不同环境数据源配置不同
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/mybatis?characterEncoding=utf8&useSSL=false&serverTimezone=GMT%2B8&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true
+    username: root
+    password: root123456
+
+# ========================mybatis-plus===================
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.pgf.entity
+  configuration:
+    map-underscore-to-camel-case: true
+#    log-impl: org.apache.ibatis.logging.log4j2.Log4j2LoggerImpl
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

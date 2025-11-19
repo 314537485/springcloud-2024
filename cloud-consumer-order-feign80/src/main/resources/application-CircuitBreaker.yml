@@ -1,0 +1,50 @@
+# ========================resilience4j===================
+resilience4j:
+  ### resilience4j 短路器
+  circuitbreaker:
+    configs:
+      # 默认配置的值在 CircuitBreakerConfig.class 类中
+      default:
+        slidingWindowType: COUNT_BASED  # 默认COUNT_BASED，断路器的滑动窗口类型:COUNT_BASED：基于次数,TIME_BASED：基于时间
+        slidingWindowSize: 6            # 滑动窗口大小，默认100，配置CircuitBreaker关闭时记录调用结果的滑动窗口的大小。COUNT_BASED时是窗口大小，如果滑动窗口类型是TIME_BASED，则表示滑动窗口的时间长度(单位秒）
+        failureRateThreshold: 50        #以百分比配置失败率阈值。当故障率等于或大于阈值时，CircuitBreaker 转换为打开并开始短路。
+        # 配置在 CircuitBreaker 计算错误率或慢速调用率之前所需的最小调用次数（每个滑动窗口周期，一般和slidingWindowSize配置保持一致）
+        minimumNumberOfCalls: 6
+        writableStackTraceEnabled: true
+        permittedNumberOfCallsInHalfOpenState: 2 # 配置 CircuitBreaker 半开时允许的调用次数
+        automaticTransitionFromOpenToHalfOpenEnabled: true # 如果设置为 true，则意味着 CircuitBreaker 将自动从打开状态转换为半打开状态，无需调用即可触发转换。
+        # 以百分比配置阈值。当调用持续时间slowCallDurationThreshold>=阈值时，CircuitBreaker 将呼叫视为慢速调用。CircuitBreaker 转换为打开并开始短路调用
+        slowCallRateThreshold: 100
+        slowCallDurationThreshold: 60s # 配置持续时间阈值，超过该阈值呼叫被视为慢速并提高慢速呼叫率
+        # 配置最大等待持续时间，默认0ms，用来控制断路器在【半开】状态切换到【打开】状态的最长时间。
+        # 值 0 表示断路器将在 HalfOpen 状态下无限等待，直到所有允许的调用都已完成，若配置了其他时间如n秒，则超过n秒后断路器会自动转为【打开状态】
+        maxWaitDurationInHalfOpenState: 0
+        waitDurationInOpenState: 20s   # 配置【打开状态】持续时间，默认60s，配置断路器从【打开状态】转换为【半开状态】所需的等待时间。
+        # 自定义哪些结果应该被记录为失败，从而更灵活地控制断路器的行为。这在处理特定的异常或响应码时非常有用。
+        # recordResultPredicate: "response -> response.status() != 404"
+        #recordResultPredicate: false
+        #记录为失败并因此增加失败率的异常列表。任何匹配或从列表之一继承的异常都算作失败，除非通过.
+        #如果您指定异常列表，则所有其他异常都算成功，除非它们被明确忽略使用ignoreExceptions
+        #recordExceptions:
+        #被忽略且既不视为失败也不视为成功的异常列表。
+        #任何匹配或从列表之一继承的异常都不会被视为失败或成功，即使异常是.recordExceptions
+        #ignoreExceptions:
+    instances:
+      # 自定义的配置，名称取自于@CircuitBreaker注解中的name属性@CircuitBreaker(name = "circuitBreakerDemo")
+      circuitBreakerDemo:
+        # 1.可以继承默认配置
+        baseConfig: default
+        # 2.然后自定义自己的配置，覆盖默认配置
+        # slidingWindowSize: 4
+#        minimumNumberOfCalls: 4
+        ignore-exceptions:
+          - java.lang.ArithmeticException
+
+        ### 基于时间窗口示例-TIME_BASED
+        # 配置说明：60s内，最少调用4次，调用失败次数大于50%，则断路器打开。20s后断路器从【打开状态】转换为【半开状态】
+        slidingWindowType: TIME_BASED
+        slidingWindowSize: 60 # 60秒
+        minimumNumberOfCalls: 4 # 最小调用次数4次
+        failureRateThreshold: 50  # 失败率阈值，超过50%时断路器打开
+        waitDurationInOpenState: 20s   # 配置【打开状态】持续时间，默认60s，配置断路器从【打开状态】转换为【半开状态】的等待时间。
+        permittedNumberOfCallsInHalfOpenState: 2 # 配置 CircuitBreaker 半开时允许的调用次数

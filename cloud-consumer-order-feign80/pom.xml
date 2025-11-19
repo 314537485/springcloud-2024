@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<!--父模块-->
+	<parent>
+        <groupId>com.pgf</groupId>
+        <artifactId>springcloud-2024</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+	<artifactId>cloud-consumer-order-feign80</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>cloud-consumer-order-feign80</name>
+	<description>cloud-payment的消费端服务-feign接口示例</description>
+
+	<properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+	<dependencies>
+		<!--业务框架api通用组件依赖-->
+		<dependency>
+			<groupId>com.pgf</groupId>
+			<artifactId>cloud-api-commons</artifactId>
+			<version>1.0-SNAPSHOT</version>
+		</dependency>
+
+		<!-- ###必备依赖-start### -->
+		<!--SpringBoot通用依赖模块-->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		<dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+		<!--springboot-test-->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+<!--		&lt;!&ndash;SpringCloud consul discovery &ndash;&gt;-->
+<!--		<dependency>-->
+<!--            <groupId>org.springframework.cloud</groupId>-->
+<!--            <artifactId>spring-cloud-starter-consul-discovery</artifactId>-->
+<!--        </dependency>-->
+		<!-- Nacos 配置中心 -->
+		<dependency>
+			<groupId>com.alibaba.cloud</groupId>
+			<artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+		</dependency>
+		<!-- Nacos 服务注册发现 -->
+		<dependency>
+			<groupId>com.alibaba.cloud</groupId>
+			<artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+		</dependency>
+		<!--openfeign-->
+		<dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-openfeign</artifactId>
+        </dependency>
+
+		<!--lombok-->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<!--###必备依赖 end###-->
+
+		<!-- 常用工具类包-->
+		<dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-all</artifactId>
+        </dependency>
+		<!-- fastjson2 -->
+		<dependency>
+            <groupId>com.alibaba.fastjson2</groupId>
+            <artifactId>fastjson2</artifactId>
+        </dependency>
+		<!-- 常用工具类包-->
+
+		<!-- OpenFeign将改默认的HttpClient修改成httpclient5 开始 -->
+		<!--httpclient5-->
+		<!--<dependency>
+			<groupId>org.apache.httpcomponents.client5</groupId>
+			<artifactId>httpclient5</artifactId>
+			<version>5.3</version>
+		</dependency>
+		&lt;!&ndash;feign-hc5&ndash;&gt;
+		<dependency>
+			<groupId>io.github.openfeign</groupId>
+			<artifactId>feign-hc5</artifactId>
+			<version>13.1</version>
+		</dependency>-->
+		<!-- OpenFeign将改默认的HttpClient修改成httpclient5 结束 -->
+
+		<!--resilience4j-######开始-->
+		<!--
+		spring-cloud-starter-circuitbreaker-resilience4j 这个starter中只包含了如下3个依赖，所以其他的组件需要单独引入
+		spring-cloud-circuitbreaker-resilience4j
+		resilience4j-circuitbreaker
+		resilience4j-timelimiter
+		-->
+		<dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-circuitbreaker-resilience4j</artifactId>
+        </dependency>
+		<!-- 由于断路保护等需要AOP实现，所以必须导入AOP包 -->
+		<dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
+        </dependency>
+		<dependency>
+			<groupId>io.github.resilience4j</groupId>
+		  	<artifactId>resilience4j-bulkhead</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.github.resilience4j</groupId>
+		  	<artifactId>resilience4j-ratelimiter</artifactId>
+		</dependency>
+		<!--resilience4j-######结束-->
+
+		<!-- micrometer-tracing 链路追踪 start -->
+		<!--micrometer-tracing指标追踪  2-->
+		<dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-tracing</artifactId>
+        </dependency>
+		<!--micrometer-tracing-bridge-brave适配zipkin的桥接包 3-->
+		<dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-tracing-bridge-brave</artifactId>
+        </dependency>
+		<!--feign-micrometer 4-->
+		<dependency>
+            <groupId>io.github.openfeign</groupId>
+            <artifactId>feign-micrometer</artifactId>
+        </dependency>
+		<!--zipkin-reporter-brave 5-->
+		<dependency>
+            <groupId>io.zipkin.reporter2</groupId>
+            <artifactId>zipkin-reporter-brave</artifactId>
+        </dependency>
+		<!-- micrometer-tracing 链路追踪 end -->
+
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>

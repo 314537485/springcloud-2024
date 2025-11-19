@@ -1,0 +1,13 @@
+# ========================resilience4j===================
+resilience4j:
+  ### resilience4j 超时器
+  timelimiter:
+    configs:
+      default:
+        timeout-duration: 1s # 超时阈值默认1s，超于1s就超时异常，配置了降级，就走降级逻辑（io.github.resilience4j.timelimiter.TimeLimiterConfig.Builder中初始化的）
+        cancel-running-future: true # 默认为true，超时后取消未完成的任务，如果为false仅标记超时，不主动取消任务，任务可能继续在后台执行。
+    instances:
+      timeLimiterDemo:
+        baseConfig: default
+        timeoutDuration: 5s
+        cancelRunningFuture: false # 这个设置成true没看到效果

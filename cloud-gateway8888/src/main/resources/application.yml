@@ -1,0 +1,42 @@
+server:
+  port: 8888
+  servlet:
+    # ContextPath must start with '/' and not end with '/'
+    context-path: /gateway-context
+spring:
+  application:
+    name: cloud-gateway
+  config:
+    # Spring Boot 2.4.0 开始引入并推荐使用 spring.config.import 方式导入外部配置
+    import:
+      # nacos:您Nacos配置的dataId[.group].nacos的配置文件扩展名
+      # optional:表示该配置文件是可选的，如果找不到则忽略,否则报错：No spring.config.import property has been defined
+      # 也可以设置spring.cloud.nacos.config.import-check.enabled=false 来禁用检查
+      - optional:nacos:cloud-gateway-nacos.yaml
+  cloud:
+    nacos:
+      server-addr: http://localhost:8848
+      username: nacos
+      password: nacos#666#
+      discovery:
+        namespace: cloud-2024
+        group: DEFAULT_GROUP # 默认组名，可以根据需要更改
+      config:
+        namespace: cloud-2024
+        group: DEFAULT_GROUP # 默认组名，可以根据需要更改
+        file-extension: yaml
+    gateway:
+      routes:
+        - id: cloud-payment                 # 路由的id,没有规定规则但要求唯一,建议配合服务名
+#          uri: http://localhost:8001      # 路由的转发地址(写死地址和ip不推荐）
+          uri: lb://cloud-payment-service   # 路由的转发地址(使用服务名进行转发)
+          predicates:
+            - Path=/payment/**        # 断言，路径相匹配的进行路由,这里用通配符表示该服务所有的地址均路由(备注：cloud-payment服务的context-path为/payment)
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+# 临时查看所有debug日志
+logging:
+  level:
+    root: debug

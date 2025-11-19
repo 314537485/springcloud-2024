@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: cloud-payment-service
+  profiles:
+    active: prod # 激活环境如果不写，默认为default配置，即读取application-default.yml等同于application.yml
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        service-name: ${spring.application.name}
+        # 如果不开启心跳检测，consul中健康检查总是红色(All service checks failing)
+        heartbeat:
+          enabled: true
+      config:
+        enabled: true
+#        defaultContext: application # 默认是application, 如果配置了xxx，则默认的配置文件名是xxx-{profile}.yml
+        profileSeparator: '-' # profile的分隔符默认是","，这里使用'-'
+        format: YAML
+        data-key: data  # 配置文件内容key
+        prefixes:
+#          - 'config' # 配置文件前缀（配置文件的基本目录），默认为config
+          - 'cloud-payment-service'
+
+  # 官方示例
+  #config/application,dev/data
+  #config/application/data
+  # 项目真实目录-注意说明：配置文件前缀为prefixes=cloud-payment-service，defaultContext=application，data-key=data
+  # cloud-payment-service/application-dev/data
+  # cloud-payment-service/application-test/data
+  # cloud-payment-service/application-prod/data

@@ -1,0 +1,17 @@
+server:
+  port: 80
+  servlet:
+    context-path: /order
+spring:
+  application:
+    name: cloud-consumer-order80
+  cloud:
+    # consul注册中心配置
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        service-name: ${spring.application.name}
+        # 如果不开启心跳检测，consul中健康检查总是红色(All service checks failing)
+        heartbeat:
+          enabled: true

@@ -1,0 +1,14 @@
+# ========================resilience4j===================
+resilience4j:
+  ### resilience4j 超时器
+  ratelimiter:
+    configs:
+      default:
+        timeout-duration: 5s        # 超时阈值默认5s，超于5s就超时异常，配置了降级，就走降级逻辑(io.github.resilience4j.ratelimiter.RateLimiterConfig.Builder)中初始化
+        limit-refresh-period: 500ns # 限流刷新间隔，默认500纳秒
+        limit-for-period: 50        # 每个限流周期内允许的最大请求数，默认50
+    instances:
+      rateLimiterDemo: # 表示每3秒内允许2个请求，第3个请求将被拒绝或等待（取决于timeout-duration 的设置）
+        timeout-duration: 3s
+        limit-refresh-period: 6s  # 假设接口耗时5s，所以这里要设置比接口耗时5s长才能看到效果
+        limit-for-period: 2

@@ -1,0 +1,29 @@
+### resilience4j 舱壁隔离
+resilience4j:
+  bulkhead:
+    configs:
+      default:
+        max-concurrent-calls: 3   # 允许并发线程执行的最大数量，默认值25
+        max-wait-duration: 0s     # 当达到并发调用数量时，新的线程的阻塞时间，默认值为0，超时走兜底fallback
+    instances:
+      bulkheadDemo1:
+        # bulkheadDemo1 用默认的default
+        baseConfig: default
+      bulkheadDemo2:
+        # 这里使用ab测试，当并发数量为3时不触发，当并发数量为4时才会走fallback
+        # 这里使用jmeter测试，当并发数量为3时就触发，会走fallback
+        max-concurrent-calls: 2      # 允许并发线程执行的最大数量，默认值25
+        max-wait-duration: 100ms     # 当达到并发调用数量时，新的线程的阻塞时间，默认值为0，超时走兜底fallback
+  thread-pool-bulkhead:
+    configs:
+      default:
+        core-thread-pool-size: 2  # 核心线程数
+        max-thread-pool-size: 2   # 最大线程数
+        queue-capacity: 1         # 队列容量，默认值100
+        keep-alive-duration: 1s   # 当线程数大于核心线程数时，新线程的等待时间默认值20ms
+    instances:
+      bulkheadDemo3:
+        core-thread-pool-size: 1  # 核心线程数
+        max-thread-pool-size: 2   # 最大线程数
+        queue-capacity: 1         # 队列容量，默认值100
+        keep-alive-duration: 1s   # 当线程数大于核心线程数时，新线程的等待时间默认值20ms

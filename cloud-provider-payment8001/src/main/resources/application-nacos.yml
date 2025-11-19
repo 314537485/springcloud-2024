@@ -1,0 +1,22 @@
+spring:
+  config:
+    # Spring Boot 2.4.0 开始引入并推荐使用 spring.config.import 方式导入外部配置
+    import:
+      # nacos:您Nacos配置的dataId[.group].nacos的配置文件扩展名
+      # optional:表示该配置文件是可选的，如果找不到则忽略,否则报错：No spring.config.import property has been defined
+      # 也可以设置spring.cloud.nacos.config.import-check.enabled=false 来禁用检查
+      - optional:nacos:cloud-payment-service-nacos.yaml
+  cloud:
+    nacos:
+      server-addr: http://localhost:8848
+      username: nacos
+      password: nacos#666#
+      discovery:
+        namespace: cloud-2024
+        group: DEFAULT_GROUP # 默认组名，可以根据需要更改
+      config:
+        namespace: cloud-2024
+        group: DEFAULT_GROUP # 默认组名，可以根据需要更改
+        file-extension: yaml
+        # the prefix of dataId, nacos config data meta info. dataId = prefix + '-' + ${spring.active.profile} + `.` + ${spring.cloud.nacos.config.file-extension}.
+#        prefix: cloud-payment-service

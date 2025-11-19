@@ -1,0 +1,23 @@
+server:
+  port: 8001
+  servlet:
+    # ContextPath must start with '/' and not end with '/'
+    context-path: /payment
+spring:
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  application:
+    name: cloud-payment-service
+
+  # ========================druid-mysql8 driver===================
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/mybatis?characterEncoding=utf8&useSSL=false&serverTimezone=GMT%2B8&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true
+    username: root
+    password: root123456
+
+consul-demo:
+  profile: dev
+  value: prefixes前缀=cloud-payment-service,context=application,profiles=dev的value,version=4！
